@@ -1,8 +1,12 @@
 # ReaderMarkdown · Agent plugins
 
-[中文图文指南](https://readermarkdown.pages.dev/zh/agent/chatgpt) · [Setup guide](https://readermarkdown.pages.dev/agent/chatgpt) · [Documentation](https://readermarkdown.pages.dev/) · [Markdown demo](examples/island.md)
+[中文图文指南](https://readermarkdown.pages.dev/zh/agent/chatgpt) · [Setup guide](https://readermarkdown.pages.dev/agent/chatgpt) · [Documentation](https://readermarkdown.pages.dev/) · [Markdown demo](examples/build-report.md)
 
 Preview local Markdown files in the ChatGPT desktop file panel with a searchable outline, themes, Mermaid diagrams, KaTeX math, highlighted code and a source view. The viewer is read-only. Its controls are in Chinese.
+
+**Try it with a build report.** Save [the sample](examples/build-report.md) with GitHub’s **Download raw file** button and open it in a local ChatGPT project. The jobs add up to 125 seconds. The diagram and formula show why the build finishes in 100. [See the file panel and sample files](https://readermarkdown.pages.dev/agent/chatgpt#preview).
+
+Need to edit the report or send it to someone without a Markdown viewer? The [Chrome edition](https://readermarkdown.pages.dev/guide) can [export an offline HTML file](https://readermarkdown.pages.dev/guide/export) or [save a PDF](https://readermarkdown.pages.dev/guide/pdf).
 
 ## Install in ChatGPT desktop
 
@@ -31,6 +35,8 @@ This is a community marketplace. Your workspace can restrict Git sources, file a
 **默认查看器和文件授权是两个设置。** 由助手打开文件时，ChatGPT 可能另行询问是否允许访问。「允许一次」只授权当前请求。
 
 可下载 [海岛观测手记](examples/island.md) 和 [星轨观测计划](examples/night-sky.markdown) 试用。插件只读预览文件，普通对话和代码块仍由客户端显示。若安装后没有出现选项，先确认插件已启用、网络可访问服务，再新开本地窗口或重启客户端。工作区管理员可限制自定义市场或 MCP 连接。
+
+想编辑报告或分享给没有 Markdown 查看器的同事？[Chrome 版](https://readermarkdown.pages.dev/zh/guide)可将文档[导出为离线 HTML](https://readermarkdown.pages.dev/zh/guide/export) 或[保存为 PDF](https://readermarkdown.pages.dev/zh/guide/pdf)。
 
 ## Privacy · 隐私
 
