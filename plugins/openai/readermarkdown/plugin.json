@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "readermarkdown",
-  "version": "0.2.3",
+  "version": "0.2.4",
   "description": "Read Markdown files with Mermaid diagrams, KaTeX math, a searchable outline and reading themes in ChatGPT.",
   "license": "MIT",
   "extensions": {

@@ -3,14 +3,7 @@
   "mcpServers": {
     "readermarkdown-remote": {
       "type": "streamable-http",
-      "url": "https://readermarkdown-mcp.pages.dev/mcp",
-      "extensions": {
-        "com.openai": {
-          "auth": {
-            "type": "none"
-          }
-        }
-      }
+      "url": "https://readermarkdown-mcp.pages.dev/mcp"
     }
   }
 }

@@ -27,7 +27,9 @@ assert.deepEqual(server, {
 });
 assert.deepEqual(Object.keys(connection.mcpServers), ['readermarkdown-remote']);
 info.longDescription = (await json('submission/metadata.json')).interface.longDescription;
-server.extensions = { 'com.openai': { auth: { type: 'none' } } };
+// Marketplace releases can fix packaging independently of the hosted viewer.
+// Keep the portable MCP file unchanged. Desktop rejects the upload-only auth overlay.
+manifest.version = '0.2.4';
 
 if (!check) await mkdir(target, { recursive: true });
 for (const [name, value] of Object.entries({ 'plugin.json': manifest, 'mcp.json': connection, 'icon.png': icon })) {

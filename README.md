@@ -42,6 +42,16 @@ node scripts/sync-openai.mjs "$SOURCE/plugins/chatgpt"
 node scripts/sync-openai.mjs "$SOURCE/plugins/chatgpt" --check
 ```
 
-Bump the source plugin version before distributing package changes. Review the diff and test with a clean marketplace install. The remote service is deployed separately.
+Set the package version in the sync script before shipping an update. It can differ from the hosted viewer version. Never include review-only authentication fields in the portable MCP configuration.
+
+Test with the desktop CLI on your path, or set `CODEX_BIN` to its absolute path. These checks install into a temporary configuration, contact the hosted MCP service and confirm the desktop client recognizes both file extensions. They do not change your installed plugins.
+
+```sh
+node scripts/verify-openai.mjs
+# After pushing, check a fresh GitHub install too
+node scripts/verify-openai.mjs reader-markdown/agent-plugins
+```
+
+For the final desktop check, disable any local development copy. Choose ReaderMarkdown once for each extension, then close and reopen the files and confirm the custom toolbar and rendered diagrams appear without reselecting the viewer.
 
 [MIT license](LICENSE)
