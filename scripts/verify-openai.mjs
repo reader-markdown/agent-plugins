@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict';
 import { execFileSync, spawn } from 'node:child_process';
 import { once } from 'node:events';
-import { mkdtemp, rm } from 'node:fs/promises';
+import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
@@ -21,6 +21,8 @@ async function verify() {
   const market = plugin('marketplace', 'add', source);
   assert.equal(market.marketplaceName, 'reader-markdown');
   const installed = plugin('add', 'readermarkdown@reader-markdown');
+  const manifest = new URL('../plugins/openai/readermarkdown/plugin.json', import.meta.url);
+  assert.equal(installed.version, JSON.parse(await readFile(manifest, 'utf8')).version);
   const proc = spawn(cli, ['app-server'], { ...options, stdio: ['pipe', 'pipe', 'inherit'] });
   const closed = once(proc, 'close');
   const timer = setTimeout(() => proc.kill(), 45000);

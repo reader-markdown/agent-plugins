@@ -26,10 +26,15 @@ assert.deepEqual(server, {
   url: 'https://readermarkdown-mcp.pages.dev/mcp'
 });
 assert.deepEqual(Object.keys(connection.mcpServers), ['readermarkdown-remote']);
-info.longDescription = (await json('submission/metadata.json')).interface.longDescription;
+// The desktop file menu uses the remote server's label, not the catalog title.
+const description = (await json('submission/metadata.json')).interface.longDescription;
+info.longDescription = description.replace(
+  'Choose ReaderMarkdown from the Open menu for each extension.',
+  'In Settings → Viewers, choose ReaderMarkdown Remote for each extension.'
+);
 // Marketplace releases can fix packaging independently of the hosted viewer.
 // Keep the portable MCP file unchanged. Desktop rejects the upload-only auth overlay.
-manifest.version = '0.2.4';
+manifest.version = '0.2.5';
 
 if (!check) await mkdir(target, { recursive: true });
 for (const [name, value] of Object.entries({ 'plugin.json': manifest, 'mcp.json': connection, 'icon.png': icon })) {
