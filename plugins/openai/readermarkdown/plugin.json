@@ -1,0 +1,23 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "readermarkdown",
+  "version": "0.2.3",
+  "description": "Read Markdown files with Mermaid diagrams, KaTeX math, a searchable outline and reading themes in ChatGPT.",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ReaderMarkdown",
+        "shortDescription": "Preview Markdown as HTML",
+        "category": "Productivity",
+        "capabilities": [
+          "Interactive",
+          "Read"
+        ],
+        "brandColor": "#2563EB",
+        "logo": "./icon.png",
+        "longDescription": "Read .md and .markdown files in the file panel of ChatGPT desktop. Choose ReaderMarkdown from the Open menu for each extension. See tables, highlighted code, Mermaid diagrams and typeset math. Search headings to jump between sections, adjust the theme or compare the preview with the original Markdown.\n\nThe viewer is read-only. It opens a file you select in a supported desktop session. It cannot search your drive or edit files. Controls are in Chinese. The remote service provides the viewer and may receive the file name and a host resource identifier. The viewer reads the selected text from ChatGPT and renders it in the panel. External images in the document are replaced with their alternative text."
+      }
+    }
+  }
+}

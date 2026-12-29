@@ -1,0 +1,47 @@
+# ReaderMarkdown · Agent plugins
+
+[中文安装指南](#中文安装指南) · [Documentation](https://readermarkdown.pages.dev/) · [Markdown demo](examples/island.md)
+
+Preview local Markdown files in the ChatGPT desktop file panel with a searchable outline, themes, Mermaid diagrams, KaTeX math, highlighted code and a source view. The viewer is read-only. Its controls are in Chinese.
+
+## Install in ChatGPT desktop
+
+1. Open **Plugins → Add → Add plugin marketplace** in a desktop client that supports Git marketplaces. Enter the source below. Leave the Git ref and sparse paths empty for the default branch.
+2. Choose the **ReaderMarkdown** marketplace, then install and enable **ReaderMarkdown**. Allow the connection to the remote MCP service if prompted.
+3. Open a local `.md` file in the desktop file panel. Choose **Open → ReaderMarkdown** and grant access if prompted. Repeat once for `.markdown`. Open another file of the same type to check the saved choice. Select the built-in viewer from the same menu to switch back.
+
+```text
+reader-markdown/agent-plugins
+```
+
+This is a community marketplace. Your workspace can restrict Git sources, file access or MCP connections. Inline chat messages and code blocks use the host’s own renderer. This package targets ChatGPT desktop. Claude support is [reserved](plugins/claude/README.md).
+
+## 中文安装指南
+
+1. 在支持自定义市场的 ChatGPT 桌面端打开「插件 → 添加 → 添加插件市场」。来源填写 **`reader-markdown/agent-plugins`**，Git 引用和稀疏路径留空。
+2. 在 ReaderMarkdown 市场中选择同名插件，安装并启用。若出现连接或文件权限提示，按需授权。无需安装 Node.js 或提供 API Key。
+3. 在桌面端的文件面板打开本地 Markdown 文件，从右上角「打开」菜单选择 ReaderMarkdown。`.md` 和 `.markdown` 分别选择一次，再打开同后缀的另一份文件验证。切回时选择「内置」。
+
+可下载 [海岛观测手记](examples/island.md) 和 [星轨观测计划](examples/night-sky.markdown) 试用。插件只读预览文件，普通对话和代码块仍由客户端显示。若安装后没有出现选项，先确认插件已启用、网络可访问服务，再新开本地窗口或重启客户端。工作区管理员可限制自定义市场或 MCP 连接。
+
+## Privacy · 隐私
+
+The plugin connects to `https://readermarkdown-mcp.pages.dev/mcp` over HTTPS. The service returns the viewer and can receive the file name and a host resource identifier. The viewer requests text from ChatGPT and renders it in the panel. ReaderMarkdown does not send the Markdown body to its MCP service. External images in the document are shown as alternative text.
+
+远程服务提供查看器和静态资源，可能收到文件名及宿主生成的资源标识。正文由 ChatGPT 提供给预览面板，在面板内渲染，ReaderMarkdown 不把正文上传到自己的 MCP 服务。文档中的外部图片只显示替代文字。
+
+## Maintainers
+
+The marketplace name is `reader-markdown`. Its OpenAI catalog points to the packaged plugin in this repository. No build step is required for users.
+
+To refresh the release from a ReaderMarkdown source checkout, build its remote configuration first. Run the following from this repository with `SOURCE` set to the absolute path of the source checkout and Node.js 22 or later.
+
+```sh
+(cd "$SOURCE/plugins/chatgpt" && npm run build:remote -- https://readermarkdown-mcp.pages.dev/mcp)
+node scripts/sync-openai.mjs "$SOURCE/plugins/chatgpt"
+node scripts/sync-openai.mjs "$SOURCE/plugins/chatgpt" --check
+```
+
+Bump the source plugin version before distributing package changes. Review the diff and test with a clean marketplace install. The remote service is deployed separately.
+
+[MIT license](LICENSE)
