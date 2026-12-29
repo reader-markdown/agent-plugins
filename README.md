@@ -8,11 +8,15 @@ Preview local Markdown files in the ChatGPT desktop file panel with a searchable
 
 1. Open **Plugins → Add → Add plugin marketplace** in a desktop client that supports Git marketplaces. Enter the source below. Leave the Git ref and sparse paths empty for the default branch.
 2. Choose the **ReaderMarkdown** marketplace, then install and enable **ReaderMarkdown**. Allow the connection to the remote MCP service if prompted.
-3. Open a local `.md` file in the desktop file panel. Choose **Open → ReaderMarkdown** and grant access if prompted. Repeat once for `.markdown`. Open another file of the same type to check the saved choice. Select the built-in viewer from the same menu to switch back.
+3. Open a local `.md` file in the desktop file panel. Choose **Open → ReaderMarkdown Remote**. This is the file viewer provided by the ReaderMarkdown plugin. Repeat once for `.markdown`. Open another file of the same type to check the saved choice. Select the built-in viewer from the same menu to switch back.
 
 ```text
 reader-markdown/agent-plugins
 ```
+
+If your GitHub SSH key is configured, you can also use `git@github.com:reader-markdown/agent-plugins.git` as the source. If upgrading from 0.2.3, use **Plugins → Marketplaces → ReaderMarkdown → Upgrade** to load the file viewer.
+
+The saved viewer choice and the file permission prompt are separate. ChatGPT can ask for access again when the assistant opens a file. Choose **Allow once** to authorize just that request.
 
 This is a community marketplace. Your workspace can restrict Git sources, file access or MCP connections. Inline chat messages and code blocks use the host’s own renderer. This package targets ChatGPT desktop. Claude support is [reserved](plugins/claude/README.md).
 
@@ -20,7 +24,11 @@ This is a community marketplace. Your workspace can restrict Git sources, file a
 
 1. 在支持自定义市场的 ChatGPT 桌面端打开「插件 → 添加 → 添加插件市场」。来源填写 **`reader-markdown/agent-plugins`**，Git 引用和稀疏路径留空。
 2. 在 ReaderMarkdown 市场中选择同名插件，安装并启用。若出现连接或文件权限提示，按需授权。无需安装 Node.js 或提供 API Key。
-3. 在桌面端的文件面板打开本地 Markdown 文件，从右上角「打开」菜单选择 ReaderMarkdown。`.md` 和 `.markdown` 分别选择一次，再打开同后缀的另一份文件验证。切回时选择「内置」。
+3. 在桌面端的文件面板打开本地 Markdown 文件，从右上角「打开」菜单选择 **ReaderMarkdown Remote**，这是插件在文件菜单里的名称。`.md` 和 `.markdown` 分别选择一次，再打开同后缀的另一份文件验证。切回时选择「内置」。
+
+如果 HTTPS 连接 GitHub 超时，且电脑已经配置了 GitHub SSH 密钥，可将来源改为 `git@github.com:reader-markdown/agent-plugins.git`。如果安装的是 0.2.3，请在「插件 → 市场 → ReaderMarkdown」点击「升级」。
+
+**默认查看器和文件授权是两个设置。** 由助手打开文件时，ChatGPT 可能另行询问是否允许访问。「允许一次」只授权当前请求。
 
 可下载 [海岛观测手记](examples/island.md) 和 [星轨观测计划](examples/night-sky.markdown) 试用。插件只读预览文件，普通对话和代码块仍由客户端显示。若安装后没有出现选项，先确认插件已启用、网络可访问服务，再新开本地窗口或重启客户端。工作区管理员可限制自定义市场或 MCP 连接。
 
